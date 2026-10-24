@@ -29,7 +29,7 @@
 
 ```sh
 dsh plugin --profile <你的 profile> add \
-  https://github.com/G57651/dsh-diy-layout/releases/download/v0.2.0/dsh-diy-layout-0.2.0.tgz
+  https://github.com/G57651/dsh-diy-layout/releases/download/v0.2.1/dsh-diy-layout-0.2.1.tgz
 # 例如桌面版：dsh plugin --profile desktop add <上面的 URL>（或经应用内插件管理器安装）
 ```
 
@@ -60,7 +60,7 @@ Harness 的侧边栏由 `ui-sidebar` 的 `SidebarRoot` 渲染：上部的插件�
 
 ## 兼容性
 
-- 锁定 `dsh >= 0.2.0-rc.1`（在 0.2.0-rc.2 上开发并测试）。DSH 处于 developer preview，升级后若类名/结构变化，插件自动退化为「不生效」而非破坏 UI。
+- 锁定 `dsh >= 0.2.0-rc.1`（在 0.2.1-rc.2 上开发并测试）。该范围写在 `package.json` 顶层 `engines.dsh`——宿主只读取顶层 `engines`，写进 `dsh.engines` 会被静默忽略。DSH 处于 developer preview，升级后若类名/结构变化，插件自动退化为「不生效」而非破坏 UI。
 - 新装第三方侧边栏插件（两个区域皆可）自动纳入排序/隐藏/布局；其卸载后残留的记录惰性存在，可用「恢复默认」清除。
 - 已知取舍：CSS `order` 改变视觉顺序，Tab 焦点顺序仍按 DOM 序（条目个位数时影响极小）；隐藏的行同时移出 Tab 序与无障碍树；footer 仅图标模式依赖通用覆盖规则，形态特殊的条目以「跟随插件」模式为准。
 
@@ -69,7 +69,7 @@ Harness 的侧边栏由 `ui-sidebar` 的 `SidebarRoot` 渲染：上部的插件�
 ```
 pnpm pack 之前先构建：使用 Harness 仓库工具链
   <repo>/node_modules/.bin/tsdown          # 产出 lib/index.js + lib/client.js
-  <repo>/node_modules/.bin/tsc -p tsconfig.json   # 类型检查（paths 指向 0.2.0-rc.2 类型）
+  <repo>/node_modules/.bin/tsc -p tsconfig.json   # 类型检查（类型来自 node_modules 里的 0.2.1-rc.2 声明）
 ```
 
 源码结构：
@@ -86,3 +86,14 @@ src/client/locales.ts      # zh/en
 docs/ANALYSIS.md           # 阶段一分析与阶段二方案
 test/fixture-panels/       # 测试夹具：两个区域各 4/3 个模拟条目（非交付物）
 ```
+
+## 变更记录
+
+### 0.2.1
+
+适配 DSH 0.2.1-rc.2（插件行为零变化）：
+
+- **修复 `engines.dsh` 位置错误**（真实缺陷）：原先把版本约束写在 `dsh.engines.dsh` 下，而宿主 `@deepseek-ai/dsh-app-boot` 的 `unmetRequirements` 只读**顶层** `engines.dsh`——写在 `dsh` 子对象里等于没写，约束被静默忽略，插件会在任何 dsh 版本上被判定「兼容」。已移到顶层。
+- **补齐 `devDependencies`**：仓库此前没有该字段（含 `build` 脚本却无法在干净克隆上构建）。按 DSH 0.2.1-rc.2 补齐 cordis 4.0.5、9 个 `@deepseek-ai/dsh-client-*` 以及 react / tsdown / typescript。
+- **清理 `tsconfig.json` 的硬编码路径**：`paths` 里 12 条指向 `/Users/a0629/...` 的绝对路径（原作者机器上的 macOS 路径）在任何其他机器上都不存在、且会让类型解析依赖「回落到 node_modules」这一副作用。删除后 `tsc` 直接走 `node_modules` 里的 0.2.1-rc.2 类型声明，仍全绿。
+- **验证**：`tsdown` 构建通过、`tsc -p tsconfig.json` 通过；客户端 bundle 外壳与 `require` 解析（`react` / `react-dom` / `react/jsx-runtime` / `@deepseek-ai/dsh-client-store` / `@deepseek-ai/dsh-client-ui-primitives`）经静态校验通过。
