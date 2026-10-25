@@ -1,12 +1,12 @@
 {
   "name": "dsh-diy-layout",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DIY Layout for the DSH home sidebar — one/two-column panel list, icon-only mode with hover tooltips, per-plugin ordering, hiding, and a settings page. Pure add-on: no DSH source changes.",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
   "engines": {
-    "dsh": ">=0.2.0-rc.1"
+    "dsh": ">=0.2.0-rc.1 || ^0.2.1-rc.3"
   },
   "exports": {
     ".": "./lib/index.js",
@@ -26,14 +26,14 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.5",
-    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-store": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-store": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-layout": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.1-rc.3",
     "@types/react": "~18.3.31",
     "@types/react-dom": "~18.3.7",
     "react": "18.3.1",
