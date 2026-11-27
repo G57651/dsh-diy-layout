@@ -40,5 +40,18 @@
     "react-dom": "18.3.1",
     "tsdown": "^0.23.2",
     "typescript": "~5.9.3"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/G57651/dsh-diy-layout.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "layout",
+    "ui"
+  ]
 }
